@@ -1,5 +1,5 @@
 { inputs, ... }:
-#done
+#DONE
 {
   imports = [
     inputs.areofyl-fetch.homeManagerModules.default

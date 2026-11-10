@@ -1,5 +1,5 @@
 { pkgs, ... }:
-
+#DONE
 {
   programs.alacritty = {
     enable = true;
@@ -154,6 +154,126 @@
           foreground = "#d6d8b8";
           background = "#353c27";
         };
+      };
+
+      cursor = {
+        style = {
+          shape = "Beam";
+          blinking = "Off";
+        };
+
+        vi_mode_style = "None";
+        unfocused_hollow = true;
+        thickness = 0.15;
+      };
+
+      selection = {
+        save_to_clipboard = true;
+
+      };
+
+      terminal = {
+        shell = {
+          program = "${pkgs.zsh}/bin/zsh";
+          args = [ "-l" ];
+        };
+
+        osc52 = "OnlyCopy";
+      };
+
+      mouse = {
+        hide_when_typing = true;
+      };
+
+      hints = {
+        alphabet = "jfkdls;ahgurieowpq";
+
+        enabled = [
+          {
+            command = "xdg-open";
+            hyperlinks = true;
+            post_processing = true;
+            persist = false;
+
+            mouse = {
+              enabled = true;
+            };
+
+            binding = {
+              key = "O";
+              mods = "Control|Shift";
+            };
+
+            regex = "(ipfs:|ipns:|magnet:|mailto:|gemini://|gopher://|https://|http://|news:|file:|git://|ssh:|ftp://)[^\\u0000-\\u001F\\u007F-\\u009F<>\"\\\\s{-}\\\\^⟨⟩`\\\\\\\\]+";
+          }
+        ];
+      };
+
+      keyboard = {
+        bindings = [
+          {
+            key = "C";
+            mods = "Control|Shift";
+            action = "Copy";
+          }
+
+          {
+            key = "V";
+            mods = "Control|Shift";
+            action = "Paste";
+          }
+
+          {
+            key = "Plus";
+            mods = "Control";
+            action = "IncreaseFontSize";
+          }
+          
+          {
+            key = "Minus";
+            mods = "Control";
+            action = "DecreaseFontSize";
+          }
+
+          {
+            key = "Key0";
+            mods = "Control";
+            action = "ResetFontSize";
+          }
+
+          {
+            key = "F11";
+            action = "ToggleFullscreen";
+          }
+
+          {
+            key = "F";
+            mods = "Control|Shift";
+            action = "SearchForward";
+          }
+
+          {
+            key = "Space";
+            mods = "Control|Shift";
+            action = "ToggleViMode";
+          }
+
+          {
+            key = "N";
+            mods = "Control|Shift";
+            action = "CreateNewWindow";
+          }
+        ];
+      };
+
+      debug = {
+        render_timer = false;
+        persistent_logging = false;
+        log_level = "Warn";
+        renderer = "None";
+        print_events = false;
+        highlight_damage = false;
+        prefer_egl = false;
       };
     };
 
