@@ -27,7 +27,7 @@
 
         dynamic_padding = true;
         decorations = "Full";
-        opacity = 0.5;
+        opacity = 1;
         blur = false;
         dynamic_title = true;
         decorations_theme_variant = "None";
