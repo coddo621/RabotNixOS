@@ -37,7 +37,7 @@
       garbage = "sudo nix-collect-garbage -d && nix-collect-garbage -d";
     };
 
-    ohMyZsh = {
+    oh-my-zsh = {
       enable = true;
       theme = "robbyrussell";
 

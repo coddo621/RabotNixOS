@@ -69,8 +69,6 @@ in
 
   console.keyMap = "croat";
   
-  system.userActivationScripts.zshrc = "touch .zshrc";
-
   security.rtkit.enable = true;
 
   users.users.coddo = {
@@ -104,6 +102,8 @@ in
     iosevka
     jetbrains-mono
   ];
+
+  programs.zsh.enable = true;
 
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.permittedInsecurePackages = [ "openssl-1.1.1w"];

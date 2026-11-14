@@ -21,5 +21,6 @@
     ./wlogout.nix
     ./wofi.nix
     ./zoxide.nix
+    ./zsh.nix
   ];
 }
