@@ -23,4 +23,5 @@ with pkgs; [
   nautilus
   libreoffice
   arduino-ide
+  kdePackages.dolphin
 ]
