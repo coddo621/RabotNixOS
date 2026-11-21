@@ -112,4 +112,6 @@ in
     inputs.nix-vscode-extensions.overlays.default
   ];
   system.stateVersion = "26.05";
+
+  security.pam.services.login.kwallet.enable = true;
 }
