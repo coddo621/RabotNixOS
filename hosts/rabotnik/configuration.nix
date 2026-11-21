@@ -114,4 +114,8 @@ in
   system.stateVersion = "26.05";
 
   security.pam.services.login.kwallet.enable = true;
+
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
 }
+
