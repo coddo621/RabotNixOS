@@ -24,4 +24,5 @@ with pkgs; [
   libreoffice
   arduino-ide
   kdePackages.dolphin
+  unzip
 ]
