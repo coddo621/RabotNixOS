@@ -25,4 +25,5 @@ with pkgs; [
   arduino-ide
   kdePackages.dolphin
   unzip
+  jre
 ]
