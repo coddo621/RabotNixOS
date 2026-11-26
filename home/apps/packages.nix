@@ -28,4 +28,5 @@ with pkgs; [
   jre
   screen
   python314
+  micropython
 ]
