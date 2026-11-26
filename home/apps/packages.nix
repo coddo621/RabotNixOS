@@ -26,4 +26,5 @@ with pkgs; [
   kdePackages.dolphin
   unzip
   jre
+  screen
 ]
