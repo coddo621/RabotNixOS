@@ -27,4 +27,5 @@ with pkgs; [
   unzip
   jre
   screen
+  python314
 ]
