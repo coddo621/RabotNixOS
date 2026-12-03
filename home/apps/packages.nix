@@ -20,10 +20,12 @@ with pkgs; [
   gnome-disk-utility
   hypridle
   hyprpicker
-  nautilus
   libreoffice
   arduino-ide
   kdePackages.dolphin
+  kdePackages.kio
+  kdePackages.kio-extras
+  kdePackages.kwallet
   unzip
   jre
   screen
