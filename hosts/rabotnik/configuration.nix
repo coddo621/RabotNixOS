@@ -39,15 +39,6 @@
   };
 
   users.defaultUserShell = pkgs.zsh;
-
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  
-  #nix.settings.auto-optimize-store = true;
-  nix.gc.automatic = true;
-  nix.gc.options = "--delete-older-than 14d";
   system.autoUpgrade.enable = true;
 
   programs.zsh.enable = true;

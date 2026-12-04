@@ -9,5 +9,6 @@
     ./boot.nix
     ./networking.nix
     ./fonts.nix
+    ./nix.nix
   ];
 }
