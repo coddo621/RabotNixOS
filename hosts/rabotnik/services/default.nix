@@ -7,5 +7,6 @@
     ./hyprland.nix
     ./pulseaudio.nix
     ./boot.nix
+    ./networking.nix
   ];
 }

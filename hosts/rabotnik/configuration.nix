@@ -6,19 +6,6 @@
     ./hardware-configuration.nix
   ];
 
-  networking = {
-    hostName = "rabotnik";
-
-    networkmanager = {
-      enable = true;
-    };
-
-    firewall = {
-      enable = true;
-      allowPing = false;
-    };
-  };
-
   time.timeZone = "Europe/Zagreb";
 
   i18n = {
