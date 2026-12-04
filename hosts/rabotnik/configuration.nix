@@ -50,16 +50,6 @@
   nix.gc.options = "--delete-older-than 14d";
   system.autoUpgrade.enable = true;
 
-  fonts.packages = with pkgs; [
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-    liberation_ttf
-    font-awesome
-    iosevka
-    jetbrains-mono
-  ];
-
   programs.zsh.enable = true;
 
   nixpkgs.config.allowUnfree = true;

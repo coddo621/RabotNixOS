@@ -8,5 +8,6 @@
     ./pulseaudio.nix
     ./boot.nix
     ./networking.nix
+    ./fonts.nix
   ];
 }
