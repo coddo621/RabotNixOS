@@ -6,5 +6,6 @@
     ./pipewire.nix
     ./hyprland.nix
     ./pulseaudio.nix
+    ./boot.nix
   ];
 }
