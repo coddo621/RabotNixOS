@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, pkgs, ... }:
 
 {
   imports = [
@@ -7,49 +7,11 @@
   ];
 
   time.timeZone = "Europe/Zagreb";
-
-  i18n = {
-    defaultLocale = "en_US.UTF-8";
-
-    extraLocaleSettings = {
-      LC_ADDRESS = "hr_HR.UTF-8";
-      LC_IDENTIFICATION = "hr_HR.UTF-8";
-      LC_MEASUREMENT = "hr_HR.UTF-8";
-      LC_MONETARY = "hr_HR.UTF-8";
-      LC_NAME = "hr_HR.UTF-8";
-      LC_NUMERIC = "hr_HR.UTF-8";
-      LC_PAPER = "hr_HR.UTF-8";
-      LC_TELEPHONE = "hr_HR.UTF-8";
-      LC_TIME = "hr_HR.UTF-8";
-    };
-  };
-
   console.keyMap = "croat";
-  
+
   security.rtkit.enable = true;
 
-  users.users.coddo = {
-    isNormalUser = true;
-    description = "Coddo";
-    shell = pkgs.zsh;
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-  };
-
-  users.defaultUserShell = pkgs.zsh;
-  system.autoUpgrade.enable = true;
-
   programs.zsh.enable = true;
-
-  nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.permittedInsecurePackages = [ "openssl-1.1.1w"];
-
-  nixpkgs.overlays = [
-    inputs.nix-vscode-extensions.overlays.default
-  ];
-  system.stateVersion = "26.05";
 
   security.pam.services.login.kwallet.enable = true;
 
