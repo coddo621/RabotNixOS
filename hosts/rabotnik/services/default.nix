@@ -14,5 +14,6 @@
     ./i18n.nix
     ./nixpkgs.nix
     ./system.nix
+    ./security.nix
   ];
 }
