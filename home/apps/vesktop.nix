@@ -4,7 +4,7 @@
   programs.vesktop = {
     enable = true;
 
-    package = pkgs.vesktop;
+    package = pkgs.unstable.vesktop;
 
     settings = {
       discordBranch = "stable";
