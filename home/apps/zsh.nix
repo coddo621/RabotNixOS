@@ -5,35 +5,56 @@
     enable = true;
 
     shellAliases = {
-      rebuild =''(
-        set -e
+      rebuild = ''
+        (
+          set -e
 
-        CONFIG_DIR="$HOME/.config/nixos"
-        cd "$CONFIG_DIR"
+          CONFIG_DIR="$HOME/.config/nixos"
+          cd "$CONFIG_DIR"
 
-        echo "==> Rebuilding NixOS..."
-        sudo nixos-rebuild switch --flake ".#rabotnik"
+          echo "==> Checking for flake updates..."
 
-        echo "==> Rebuild successful!"
+          nix flake update --dry-run 2>&1 || true
 
-        if [[ -n "$(git status --porcelain)" ]]; then
-          echo "==> Changes detected:"
-          git status --short
+          echo ""
+          echo "==> Updating flake inputs..."
+          nix flake update
 
-          echo "==> Adding changes..."
-          git add -A
+          if ! git diff --quiet -- flake.lock; then
+            echo "==> Flake updates detected:"
+            git diff --stat -- flake.lock
+            git diff -- flake.lock
+          else
+            echo "==> Flake is already up to date."
+          fi
 
-          echo "==> Committing changes..."
-          git commit -m "Update NixOS configuration"
+          echo ""
+          echo "==> Rebuilding NixOS..."
+          sudo nixos-rebuild switch --flake ".#rabotnik"
 
-          echo "==> Changes committed."
-        else
-          echo "==> No changes to commit."
-        fi
+          echo ""
+          echo "==> Rebuild successful!"
 
-        echo "==> Done!"
-      )'';
-        
+          if [[ -n "$(git status --porcelain)" ]]; then
+            echo "==> Changes detected:"
+            git status --short
+
+            echo "==> Adding changes..."
+            git add -A
+
+            echo "==> Committing changes..."
+            git commit -m "Update NixOS configuration"
+
+            echo "==> Changes committed."
+          else
+            echo "==> No changes to commit."
+          fi
+
+          echo ""
+          echo "==> Done!"
+        )
+      '';
+ 
       garbage = "sudo nix-collect-garbage -d && nix-collect-garbage -d";
     };
 
