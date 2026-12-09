@@ -328,6 +328,20 @@ in
           "CMakeLists.txt",
           "flake.nix",
         },
+
+        exclude_dirs = {
+          "~/.cache",
+          "~/.locl/share",
+        },
+
+        silent_chdir = true,
+
+        -- Disable automatic Oil integration.
+
+        integrations = {
+          lualine = false,
+          telescope = false,
+        },
       })
 
       -- ==========================================
