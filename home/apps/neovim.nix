@@ -85,7 +85,7 @@ in
       # ==========================================
       render-markdown-nvim
       markdown-preview-nvim
-      table-mode
+      vim-table-mode
 
       # ==========================================
       # Web development
@@ -192,7 +192,7 @@ in
       picocom
     ];
 
-    extraLuaConfig = ''
+    initLua = ''
       -- ==========================================
       -- Basic editor settings
       -- ==========================================
