@@ -317,7 +317,7 @@ in
       -- Projects
       -- ==========================================
 
-      require("project_nvim").setup({
+      require("project").setup({
         detection_methods = { "lsp", "pattern" },
         patterns = {
           ".git",
