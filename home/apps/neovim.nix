@@ -66,7 +66,6 @@ in
       neo-tree-nvim
       telescope-nvim
       telescope-fzf-native-nvim
-      project-nvim
       oil-nvim
       nvim-web-devicons
       aerial-nvim
@@ -311,38 +310,7 @@ in
       -- Git
       -- ==========================================
 
-      require("gitsigns").setup()
-
-      -- ==========================================
-      -- Projects
-      -- ==========================================
-
-      require("project").setup({
-        detection_methods = { "lsp", "pattern" },
-        patterns = {
-          ".git",
-          "package.json",
-          "Cargo.toml",
-          "pom.xml",
-          "build.gradle",
-          "CMakeLists.txt",
-          "flake.nix",
-        },
-
-        exclude_dirs = {
-          "~/.cache",
-          "~/.locl/share",
-        },
-
-        silent_chdir = true,
-
-        -- Disable automatic Oil integration.
-
-        integrations = {
-          lualine = false,
-          telescope = false,
-        },
-      })
+      require("gitsigns").setup() 
 
       -- ==========================================
       -- File explorer
