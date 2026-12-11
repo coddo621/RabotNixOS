@@ -12,7 +12,7 @@
       asterisk = "*";
       auth_fails = 3;
       battery_id = "BAT1";
-      session_log = "";
+      session_log = "/tmp/ly-session.log";
     };
     
     x11Support = true;
