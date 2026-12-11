@@ -22,6 +22,5 @@
     ./wofi.nix
     ./zoxide.nix
     ./zsh.nix
-    ./neovim.nix
   ];
 }
