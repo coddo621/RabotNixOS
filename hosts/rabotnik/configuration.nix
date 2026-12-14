@@ -12,6 +12,8 @@
   services.udisks2.enable = true;
   services.gvfs.enable = true;
 
+  hardware.i2c.enable = true;
+
   hardware.asus-numberpad-driver = {
     enable = true;
     layout = "e210ma";
