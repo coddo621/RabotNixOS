@@ -1,3 +1,4 @@
+
 {
   description = "Main Robotic Šlave (MRŠ)";
 
@@ -13,9 +14,20 @@
     };
 
     areofyl-fetch.url = "github:areofyl/fetch";
+
+    asus-numberpad-driver = {
+      url = "github:asus-linux-drivers/asus-numberpad-driver/v7.3.1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = inputs@{ nixpkgs, nixpkgs-unstable, home-manager, ... }: {
+  outputs = inputs@{
+    nixpkgs,
+    nixpkgs-unstable,
+    home-manager,
+    asus-numberpad-driver,
+    ...
+  }: {
     nixosConfigurations.rabotnik = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
 
@@ -26,6 +38,7 @@
       modules = [
         ./hosts/rabotnik/configuration.nix
 
+        # ASUS NumberPad driver and unstable packages overlay
         {
           nixpkgs.overlays = [
             (final: prev: {
@@ -34,18 +47,25 @@
                 config = final.config;
               };
             })
+
+            asus-numberpad-driver.overlays.default
           ];
         }
 
+        # ASUS NumberPad NixOS module
+        asus-numberpad-driver.nixosModules.default
+
+        # Home Manager
         home-manager.nixosModules.home-manager
 
         {
-		  home-manager.useGlobalPkgs = true;
-		  home-manager.useUserPackages = true;
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+
           home-manager.extraSpecialArgs = {
-          	inherit inputs;
+            inherit inputs;
           };
-          
+
           home-manager.users.coddo = import ./home/coddo.nix;
         }
       ];
