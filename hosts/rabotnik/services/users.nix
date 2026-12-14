@@ -13,6 +13,9 @@
         extraGroups = [
           "networkmanager"
           "wheel"
+          "i2c"
+          "input"
+          "uinput"
         ];
       };
     };
