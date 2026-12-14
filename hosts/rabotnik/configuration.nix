@@ -16,7 +16,7 @@
 
   hardware.asus-numberpad-driver = {
     enable = true;
-    layout = "e210ma";
+    layout = "b7402";
     wayland = true;
     runtimeDir = "/run/user/1000/";
     dbusSessionBusAddress = "unix:path=/run/user/1000/bus";
