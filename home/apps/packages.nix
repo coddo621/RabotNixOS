@@ -31,4 +31,7 @@ with pkgs; [
   screen
   python314
   micropython
+  rustc
+  cargo
+  gcc
 ]
