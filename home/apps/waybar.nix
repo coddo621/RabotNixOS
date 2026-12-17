@@ -11,9 +11,9 @@
       height = 38;
       spacing = 0;
 
-      margin-top = 6;
-      margin-left = 8;
-      margin-right = 8;
+      margin-top = 0;
+      margin-left = 0;
+      margin-right = 0;
 
       # Keep the bar visible over tiled windows.
       exclusive = true;
