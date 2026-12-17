@@ -531,7 +531,7 @@
           };
 
           PinDMs = {
-            enabled = true;
+            enabled = false;
             pinOrder = "LastMessage";
             canCollapseDmSection = true;
             dmSectionCollapsed = false;
