@@ -826,6 +826,16 @@
           DirectFileDownload.enabled = true;
 
           JumpToTop.enabled = true;
+
+          BetterSearch.enabled = true;
+          
+          BetterYoutubeEmbeds = {
+            enabled = true;
+            fixBlockedEmbeds = true;
+            blockAds = true;
+          };
+
+          EditUsers.enabled = true;
         };
       };
 
