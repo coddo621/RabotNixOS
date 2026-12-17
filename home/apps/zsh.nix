@@ -60,7 +60,7 @@
 
     oh-my-zsh = {
       enable = true;
-      theme = "robbyrussell";
+      theme = "arrow";
 
       plugins = [
         "git"
