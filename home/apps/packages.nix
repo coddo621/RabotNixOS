@@ -37,4 +37,8 @@ with pkgs; [
   rust-analyzer
   rustfmt
   clippy
+  gtk4
+  glib
+  gdk-pixbuf
+  pkg-config
 ]
