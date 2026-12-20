@@ -31,7 +31,7 @@
 
   environment.sessionVariables = {
     RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
-    PKG_CONFIGPATH = pkgs.lib.makeSearchPath "lib/pkgconfig" [
+    PKG_CONFIG_PATH = pkgs.lib.makeSearchPath "lib/pkgconfig" [
       pkgs.glib.dev
       pkgs.gtk4.dev
       pkgs.gdk-pixbuf.dev
