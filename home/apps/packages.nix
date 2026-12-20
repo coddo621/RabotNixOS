@@ -39,8 +39,8 @@ with pkgs; [
   clippy
   gtk4
   glib
-  gdk-pixbuf.dev
+  gdk-pixbuf
   pkg-config
-  pango.dev
-  cairo.dev
+  pango
+  cairo
 ]
