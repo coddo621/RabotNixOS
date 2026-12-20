@@ -68,5 +68,10 @@
         "docker"
       ];
     };
+
+	initContent = ''
+		export PKG_CONFIG_PATH="$(find /run/current-system/sw/lib \
+	    -type f -name '*.pc' -printf '%h:' 2>/dev/null)"
+	'';
   };
 }
