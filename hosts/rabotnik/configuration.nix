@@ -37,6 +37,7 @@
       pkgs.gdk-pixbuf.dev
       pkgs.pango.dev
       pkgs.cairo.dev
+      pkgs.graphene.dev
     ];
   };
 

@@ -43,4 +43,5 @@ with pkgs; [
   pkg-config
   pango
   cairo
+  graphene
 ]
